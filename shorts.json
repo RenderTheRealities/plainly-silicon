@@ -45,6 +45,28 @@
       "thumbnail": "videos/shorts-covers/WXO_V8nI-I0-intel-arc-old-pc.jpg",
       "thumbnailApproved": "2026-11-28 owner (Canva cover)",
       "note": "Uploaded by the scheduled Shorts run, which could not push its files; entry added from the channel (Nov 28)."
+    },
+    {
+      "slug": "auto-gpu-prices-launch",
+      "title": "Why Do GPUs Cost More Now Than at Launch? #shorts",
+      "publish": "2026-11-30T05:00:00-07:00",
+      "source": "standalone",
+      "status": "scheduled",
+      "youtubeUrl": "https://youtube.com/shorts/jV_pq4SwyAk",
+      "thumbnail": "videos/shorts-covers/jV_pq4SwyAk-gpu-prices.jpg",
+      "thumbnailApproved": "2026-11-29 owner (Canva cover, designed art)",
+      "note": "Uploaded by the scheduled Shorts run, which could not push its files; entry added from the channel (Nov 29)."
+    },
+    {
+      "slug": "auto-ddr5-cl30-latency",
+      "title": "DDR5 Is CL30, DDR4 Is CL16. Why Isn't DDR5 Slower? #shorts",
+      "publish": "2026-11-30T05:00:00-07:00",
+      "source": "standalone",
+      "status": "scheduled",
+      "youtubeUrl": "https://youtube.com/shorts/EzBVV4czfIo",
+      "thumbnail": "videos/shorts-covers/EzBVV4czfIo-ddr5-latency.jpg",
+      "thumbnailApproved": "2026-11-29 owner (Canva cover, designed art)",
+      "note": "Uploaded by the scheduled Shorts run, which could not push its files; entry added from the channel (Nov 29)."
     }
   ],
   "timezone": "America/Cambridge_Bay",
