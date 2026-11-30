@@ -132,3 +132,18 @@ if __name__ == "__main__":
     styled("CL30", 520, [(0, (140, 255, 180)), (1, (20, 190, 110))], label="DDR5").save(os.path.join(OUT, "cl30.png"))
     for n in sorted(os.listdir(OUT)):
         print(n, Image.open(os.path.join(OUT, n)).size)
+
+
+def blame_ai():
+    """'BLAME' in the outlined gradient style with the AI chip badge locked to its right, one piece."""
+    word = styled("BLAME", 300, [(0, (255, 255, 255)), (1, (255, 214, 150))])
+    chip = Image.open(os.path.join(OUT, "ai_chip.png")).resize((400, 400), Image.LANCZOS).rotate(-10, resample=Image.BICUBIC, expand=True)
+    W = word.width + chip.width - 60; H = max(word.height, chip.height)
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    out.alpha_composite(word, (0, (H - word.height) // 2 + 10))
+    out.alpha_composite(chip, (word.width - 60, (H - chip.height) // 2))
+    out.save(os.path.join(OUT, "blame_ai.png")); return out.size
+
+
+if __name__ == "__main__":
+    print("blame_ai", blame_ai())
