@@ -136,7 +136,7 @@ if __name__ == "__main__":
 
 def blame_ai():
     """'BLAME' in the outlined gradient style with the AI chip badge locked to its right, one piece."""
-    word = styled("BLAME", 300, [(0, (255, 255, 255)), (1, (255, 214, 150))])
+    word = styled("BLAME", 300, [(0, (255, 110, 110)), (1, (215, 20, 55))])
     chip = Image.open(os.path.join(OUT, "ai_chip.png")).resize((400, 400), Image.LANCZOS).rotate(-10, resample=Image.BICUBIC, expand=True)
     W = word.width + chip.width - 60; H = max(word.height, chip.height)
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
