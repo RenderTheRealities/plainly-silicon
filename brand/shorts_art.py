@@ -1,0 +1,134 @@
+"""Designed art pieces for Shorts covers (assembled in Canva over a photo, like the GTA face-off).
+
+Style: thick dark outline + white inner rim + gradient fill + hard drop shadow (crisp at phone size).
+  price_tag.png   paper price tag, launch price struck through, today's price in red   (GPU prices Short)
+  ai_chip.png     chip-shaped badge reading "AI", glowing amber                        (GPU prices Short)
+  cl16.png/cl30.png  big latency numbers with "DDR4"/"DDR5" labels                       (DDR5 latency Short)
+  eq_10ns.png     round badge "= 10 ns"                                                (DDR5 latency Short)
+  shade_split.png 1080x1920 overlay: darkens top/bottom, cyan|green seam at y=960       (DDR5 latency Short)
+Run: python3 brand/shorts_art.py  -> writes into brand/shorts_art/
+"""
+import math, os, sys
+from PIL import Image, ImageDraw, ImageFont
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
+from render import BRAND_TITLE_FONT
+OUT = os.path.join(HERE, "shorts_art"); os.makedirs(OUT, exist_ok=True)
+F = lambda s: ImageFont.truetype(BRAND_TITLE_FONT, s)
+
+
+def vgrad(w, h, stops):
+    g = Image.new("RGB", (w, h)); d = ImageDraw.Draw(g)
+    for y in range(h):
+        f = y / max(1, h - 1)
+        for i in range(len(stops) - 1):
+            if stops[i][0] <= f <= stops[i + 1][0]:
+                t = (f - stops[i][0]) / (stops[i + 1][0] - stops[i][0]); a, b = stops[i][1], stops[i + 1][1]
+                d.line([(0, y), (w, y)], fill=tuple(int(a[k] + (b[k] - a[k]) * t) for k in range(3))); break
+    return g.convert("RGBA")
+
+
+def mask(size, org, text, font, stroke=0):
+    m = Image.new("L", size, 0)
+    ImageDraw.Draw(m).text(org, text, font=font, fill=255, stroke_width=stroke, stroke_fill=255)
+    return m
+
+
+def styled(text, size, stops, outline=(14, 10, 30), label=None, label_col=(255, 255, 255)):
+    """Big outlined number with gradient fill, optional small label underneath, one PNG."""
+    f = F(size); lf = F(int(size * 0.32)) if label else None
+    d = ImageDraw.Draw(Image.new("L", (1, 1)))
+    l, t, r, b = d.textbbox((0, 0), text, font=f)
+    pad, sh = int(size * 0.12), int(size * 0.04)
+    lw = lh = 0
+    if label:
+        ll, lt, lr, lb = d.textbbox((0, 0), label, font=lf, stroke_width=int(size * 0.035)); lw, lh = lr - ll, lb - lt
+    W = max(r - l, lw) + 2 * pad + sh; H = (b - t) + (lh + int(size * 0.04) if label else 0) + 2 * pad + sh
+    org = ((W - sh - (r - l)) // 2 - l, pad - t)
+    outer, rim, inner = (mask((W, H), org, text, f, int(size * s)) for s in (0.075, 0.045, 0))
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    shadow = Image.new("L", (W, H), 0); shadow.paste(outer, (sh, sh))
+    if label:
+        lorg = ((W - sh - lw) // 2 - d.textbbox((0, 0), label, font=lf)[0], pad + (b - t) + int(size * 0.04) - d.textbbox((0, 0), label, font=lf)[1])
+        lout = mask((W, H), lorg, label, lf, int(size * 0.035))
+        s2 = Image.new("L", (W, H), 0); s2.paste(lout, (sh, sh))
+        shadow = Image.composite(Image.new("L", (W, H), 255), shadow, s2)
+    blk = Image.new("RGBA", (W, H), (0, 0, 0, 255)); blk.putalpha(shadow.point(lambda v: v * 200 // 255))
+    img = Image.alpha_composite(img, blk)
+    for m, c in ((outer, outline + (255,)), (rim, (255, 255, 255, 255))):
+        layer = Image.new("RGBA", (W, H), c); layer.putalpha(m); img = Image.alpha_composite(img, layer)
+    fill = vgrad(W, H, stops); fill.putalpha(inner); img = Image.alpha_composite(img, fill)
+    if label:
+        layer = Image.new("RGBA", (W, H), outline + (255,)); layer.putalpha(lout); img = Image.alpha_composite(img, layer)
+        layer = Image.new("RGBA", (W, H), label_col + (255,)); layer.putalpha(mask((W, H), lorg, label, lf)); img = Image.alpha_composite(img, layer)
+    return img
+
+
+def price_tag():
+    W, H = 900, 560
+    img = Image.new("RGBA", (W + 60, H + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    tag = [(150, 30), (W - 10, 30), (W - 10, H - 10), (150, H - 10), (20, H // 2)]
+    d.polygon([(x + 22, y + 22) for x, y in tag], fill=(0, 0, 0, 170))            # hard shadow
+    d.polygon(tag, fill=(14, 10, 30, 255))                                         # outline
+    inner = [(160, 46), (W - 26, 46), (W - 26, H - 26), (160, H - 26), (42, H // 2)]
+    d.polygon(inner, fill=(250, 244, 230, 255))                                    # paper
+    d.ellipse([92, H // 2 - 26, 144, H // 2 + 26], fill=(14, 10, 30, 255))         # hole
+    d.ellipse([104, H // 2 - 14, 132, H // 2 + 14], fill=(0, 0, 0, 0))
+    # string
+    d.line([(118, H // 2), (40, 0)], fill=(250, 244, 230, 255), width=8)
+    # old price, struck through
+    f1 = F(130); d.text((560, 150), "$299", font=f1, fill=(120, 120, 135, 255), anchor="mm")
+    d.line([(400, 165), (720, 130)], fill=(230, 30, 60, 255), width=18)
+    # new price
+    f2 = F(230); d.text((560, 360), "$500", font=f2, fill=(230, 30, 60, 255), anchor="mm", stroke_width=6, stroke_fill=(14, 10, 30, 255))
+    f3 = F(40); d.text((560, H - 60), "RTX 5060 · NOV 2026", font=f3, fill=(14, 10, 30, 255), anchor="mm")
+    img = img.rotate(-8, resample=Image.BICUBIC, expand=True)
+    img.save(os.path.join(OUT, "price_tag.png"))
+
+
+def ai_chip():
+    S = 420; img = Image.new("RGBA", (S + 40, S + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    c0, c1 = 70, S - 70
+    for k in range(5):                                       # pins on 4 sides
+        p = c0 + 25 + k * (c1 - c0 - 50) / 4
+        for (x0, y0, x1, y1) in ((p - 9, 20, p + 9, c0), (p - 9, c1, p + 9, S - 20), (20, p - 9, c0, p + 9), (c1, p - 9, S - 20, p + 9)):
+            d.rounded_rectangle([x0 + 14, y0 + 14, x1 + 14, y1 + 14], 4, fill=(0, 0, 0, 160))
+            d.rounded_rectangle([x0, y0, x1, y1], 4, fill=(255, 200, 80, 255), outline=(14, 10, 30, 255), width=4)
+    d.rounded_rectangle([c0 + 16, c0 + 16, c1 + 16, c1 + 16], 34, fill=(0, 0, 0, 170))
+    d.rounded_rectangle([c0, c0, c1, c1], 34, fill=(14, 10, 30, 255))
+    body = vgrad(c1 - c0 - 24, c1 - c0 - 24, [(0, (255, 196, 60)), (1, (255, 110, 40))])
+    m = Image.new("L", body.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, body.width - 1, body.height - 1], 24, fill=255)
+    img.paste(body, (c0 + 12, c0 + 12), m)
+    d.text(((c0 + c1) // 2, (c0 + c1) // 2), "AI", font=F(150), fill=(14, 10, 30, 255), anchor="mm")
+    img.save(os.path.join(OUT, "ai_chip.png"))
+
+
+def eq_badge():
+    S = 360; img = Image.new("RGBA", (S + 30, S + 30), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([22, 22, S + 22, S + 22], fill=(0, 0, 0, 170))
+    d.ellipse([0, 0, S, S], fill=(14, 10, 30, 255))
+    d.ellipse([14, 14, S - 14, S - 14], fill=(255, 255, 255, 255))
+    body = vgrad(S - 44, S - 44, [(0, (60, 255, 150)), (1, (20, 170, 255))])
+    m = Image.new("L", body.size, 0); ImageDraw.Draw(m).ellipse([0, 0, body.width - 1, body.height - 1], fill=255)
+    img.paste(body, (22, 22), m)
+    d.text((S // 2, S // 2 - 52), "=", font=F(150), fill=(14, 10, 30, 255), anchor="mm")
+    d.text((S // 2, S // 2 + 70), "10 ns", font=F(92), fill=(14, 10, 30, 255), anchor="mm")
+    img.save(os.path.join(OUT, "eq_10ns.png"))
+
+
+def shade_split():
+    W, H = 1080, 1920
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    def g(y0, y1, a0, a1):
+        for y in range(y0, y1): d.line([(0, y), (W, y)], fill=(6, 8, 16, int(a0 + (a1 - a0) * (y - y0) / max(1, y1 - y0 - 1))))
+    g(0, 420, 180, 60); g(420, 954, 60, 150); g(966, 1500, 150, 60); g(1500, H, 60, 190)
+    d.rectangle([0, 954, W, 966], fill=(255, 255, 255, 255))
+    d.rectangle([0, 946, W, 953], fill=(20, 170, 255, 255)); d.rectangle([0, 967, W, 974], fill=(60, 255, 150, 255))
+    im.save(os.path.join(OUT, "shade_split.png"))
+
+
+if __name__ == "__main__":
+    price_tag(); ai_chip(); eq_badge(); shade_split()
+    styled("CL16", 520, [(0, (120, 220, 255)), (1, (30, 110, 255))], label="DDR4").save(os.path.join(OUT, "cl16.png"))
+    styled("CL30", 520, [(0, (140, 255, 180)), (1, (20, 190, 110))], label="DDR5").save(os.path.join(OUT, "cl30.png"))
+    for n in sorted(os.listdir(OUT)):
+        print(n, Image.open(os.path.join(OUT, n)).size)
