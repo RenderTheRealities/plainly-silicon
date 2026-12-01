@@ -147,3 +147,74 @@ def blame_ai():
 
 if __name__ == "__main__":
     print("blame_ai", blame_ai())
+
+
+def pixel_grid():
+    """A GPU warp: 32 pixels (8x4). Lit pixels run together; the 'shadow' pixels sit dark, waiting."""
+    cols, rows, s, g = 8, 4, 110, 16
+    W, H = cols * s + (cols - 1) * g + 60, rows * s + (rows - 1) * g + 60
+    img = Image.new("RGBA", (W + 20, H + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([20, 20, W + 20, H + 20], 40, fill=(0, 0, 0, 170))
+    d.rounded_rectangle([0, 0, W, H], 40, fill=(14, 10, 30, 255))
+    shadow = {(5, 0), (6, 0), (7, 0), (6, 1), (7, 1), (7, 2), (4, 1), (5, 2), (6, 2), (6, 3), (7, 3), (5, 3)}
+    for r in range(rows):
+        for c in range(cols):
+            x, y = 30 + c * (s + g), 30 + r * (s + g)
+            if (c, r) in shadow:
+                d.rounded_rectangle([x, y, x + s, y + s], 18, fill=(40, 30, 70, 255), outline=(255, 70, 110, 255), width=6)
+            else:
+                tile = vgrad(s, s, [(0, (120, 240, 255)), (1, (40, 140, 255))])
+                m = Image.new("L", (s, s), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, s - 1, s - 1], 18, fill=255)
+                img.paste(tile, (x, y), m)
+    img.save(os.path.join(OUT, "pixel_grid.png"))
+
+
+def stopwatch():
+    S = 420; img = Image.new("RGBA", (S + 40, S + 120), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    cx, cy, R = S // 2, S // 2 + 80, S // 2 - 10
+    d.rounded_rectangle([cx - 45 + 18, 6 + 18, cx + 45 + 18, 70 + 18], 14, fill=(0, 0, 0, 160))
+    d.rounded_rectangle([cx - 45, 6, cx + 45, 70], 14, fill=(255, 200, 80, 255), outline=(14, 10, 30, 255), width=8)
+    d.ellipse([cx - R + 22, cy - R + 22, cx + R + 22, cy + R + 22], fill=(0, 0, 0, 170))
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=(14, 10, 30, 255))
+    d.ellipse([cx - R + 16, cy - R + 16, cx + R - 16, cy + R - 16], fill=(255, 255, 255, 255))
+    face = vgrad(2 * R - 56, 2 * R - 56, [(0, (255, 120, 170)), (1, (150, 70, 230))])
+    m = Image.new("L", face.size, 0); ImageDraw.Draw(m).ellipse([0, 0, face.width - 1, face.height - 1], fill=255)
+    img.paste(face, (cx - R + 28, cy - R + 28), m)
+    for k in range(12):
+        a = math.radians(k * 30); r0, r1 = R - 60, R - 38
+        d.line([(cx + r0 * math.sin(a), cy - r0 * math.cos(a)), (cx + r1 * math.sin(a), cy - r1 * math.cos(a))], fill=(255, 255, 255, 230), width=7)
+    d.text((cx, cy + 6), "30s", font=F(140), fill=(255, 255, 255, 255), anchor="mm", stroke_width=8, stroke_fill=(14, 10, 30, 255))
+    img.save(os.path.join(OUT, "stopwatch_30s.png"))
+
+
+if __name__ == "__main__":
+    pixel_grid(); stopwatch()
+    styled("32", 560, [(0, (120, 240, 255)), (1, (90, 90, 255))], label="PIXELS").save(os.path.join(OUT, "num_32.png"))
+    gta = [(0, (64, 70, 230)), (0.35, (170, 70, 210)), (0.62, (255, 80, 150)), (1, (255, 190, 80))]
+    styled("PASS?", 330, gta, outline=(46, 8, 72)).save(os.path.join(OUT, "pass_gta.png"))
+    print("dec1 art done")
+
+
+def chip_badge(label, out, size=420):
+    """Chip-shaped badge (same look as ai_chip) with any short label."""
+    S = size; img = Image.new("RGBA", (S + 40, S + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    c0, c1 = 70, S - 70
+    for k in range(5):
+        p = c0 + 25 + k * (c1 - c0 - 50) / 4
+        for (x0, y0, x1, y1) in ((p - 9, 20, p + 9, c0), (p - 9, c1, p + 9, S - 20), (20, p - 9, c0, p + 9), (c1, p - 9, S - 20, p + 9)):
+            d.rounded_rectangle([x0 + 14, y0 + 14, x1 + 14, y1 + 14], 4, fill=(0, 0, 0, 160))
+            d.rounded_rectangle([x0, y0, x1, y1], 4, fill=(255, 200, 80, 255), outline=(14, 10, 30, 255), width=4)
+    d.rounded_rectangle([c0 + 16, c0 + 16, c1 + 16, c1 + 16], 34, fill=(0, 0, 0, 170))
+    d.rounded_rectangle([c0, c0, c1, c1], 34, fill=(14, 10, 30, 255))
+    body = vgrad(c1 - c0 - 24, c1 - c0 - 24, [(0, (90, 220, 255)), (1, (60, 90, 240))])
+    m = Image.new("L", body.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, body.width - 1, body.height - 1], 24, fill=255)
+    img.paste(body, (c0 + 12, c0 + 12), m)
+    d.text(((c0 + c1) // 2, (c0 + c1) // 2), label, font=F(int(S * 0.24)), fill=(14, 10, 30, 255), anchor="mm")
+    img.save(os.path.join(OUT, out))
+
+
+if __name__ == "__main__":
+    styled("32", 600, [(0, (120, 240, 255)), (1, (90, 90, 255))]).save(os.path.join(OUT, "num_32.png"))
+    styled("WAIT", 300, [(0, (255, 110, 140)), (1, (215, 20, 70))]).save(os.path.join(OUT, "wait_red.png"))
+    chip_badge("CPU", "cpu_chip.png")
+    print("v2 art done")
