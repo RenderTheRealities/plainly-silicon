@@ -67,6 +67,28 @@
       "thumbnail": "videos/shorts-covers/EzBVV4czfIo-ddr5-latency.jpg",
       "thumbnailApproved": "2026-11-29 owner (Canva cover, designed art)",
       "note": "Uploaded by the scheduled Shorts run, which could not push its files; entry added from the channel (Nov 29)."
+    },
+    {
+      "slug": "auto-gpu-32-pixels-shadows",
+      "title": "Your GPU Colors 32 Pixels at Once. Shadows Break It #shorts",
+      "publish": "2026-12-01T05:00:00-07:00",
+      "source": "standalone",
+      "status": "scheduled",
+      "youtubeUrl": "https://youtube.com/shorts/ziu7soRjsSU",
+      "thumbnail": "videos/shorts-covers/ziu7soRjsSU-gpu-32-pixels.jpg",
+      "thumbnailApproved": "2026-11-30 owner (Canva cover, designed art)",
+      "note": "Uploaded by the scheduled Shorts run, which could not push its files; entry added from the channel (Nov 30)."
+    },
+    {
+      "slug": "auto-gta6-cpu-check",
+      "title": "Will Your CPU Run GTA 6? Check in 30 Seconds #shorts",
+      "publish": "2026-12-01T05:00:00-07:00",
+      "source": "standalone",
+      "status": "scheduled",
+      "youtubeUrl": "https://youtube.com/shorts/OM7RbbqbI1A",
+      "thumbnail": "videos/shorts-covers/OM7RbbqbI1A-gta6-cpu-check.jpg",
+      "thumbnailApproved": "2026-11-30 owner (Canva cover, designed art)",
+      "note": "Uploaded by the scheduled Shorts run, which could not push its files; entry added from the channel (Nov 30)."
     }
   ],
   "timezone": "America/Cambridge_Bay",
