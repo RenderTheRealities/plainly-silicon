@@ -218,3 +218,31 @@ if __name__ == "__main__":
     styled("WAIT", 300, [(0, (255, 110, 140)), (1, (215, 20, 70))]).save(os.path.join(OUT, "wait_red.png"))
     chip_badge("CPU", "cpu_chip.png")
     print("v2 art done")
+
+
+def verdict_card(rows, out):
+    """GTA-style verdict card: dark card, sunset gradient border, rows of (ok?, label) with check / cross badges."""
+    W, rh = 900, 210; H = 60 + rh * len(rows)
+    img = Image.new("RGBA", (W + 40, H + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([24, 24, W + 24, H + 24], 46, fill=(0, 0, 0, 180))
+    border = vgrad(W, H, [(0, (64, 70, 230)), (0.4, (200, 70, 200)), (0.75, (255, 80, 150)), (1, (255, 190, 80))])
+    m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, W - 1, H - 1], 46, fill=255)
+    img.paste(border, (0, 0), m)
+    d.rounded_rectangle([14, 14, W - 14, H - 14], 36, fill=(20, 10, 34, 255))
+    for i, (ok, label) in enumerate(rows):
+        cy = 30 + rh * i + rh // 2
+        if i: d.line([(60, 30 + rh * i), (W - 60, 30 + rh * i)], fill=(255, 255, 255, 40), width=3)
+        c = (40, 210, 110) if ok else (235, 40, 70)
+        d.ellipse([60, cy - 70, 200, cy + 70], fill=(14, 10, 30, 255))
+        d.ellipse([70, cy - 60, 190, cy + 60], fill=c + (255,))
+        if ok: d.line([(98, cy + 2), (122, cy + 28), (166, cy - 26)], fill=(255, 255, 255, 255), width=20, joint="curve")
+        else:
+            d.line([(104, cy - 26), (156, cy + 26)], fill=(255, 255, 255, 255), width=20)
+            d.line([(156, cy - 26), (104, cy + 26)], fill=(255, 255, 255, 255), width=20)
+        d.text((240, cy), label, font=F(118), fill=(255, 255, 255, 255), anchor="lm", stroke_width=5, stroke_fill=(14, 10, 30, 255))
+    img.rotate(-4, resample=Image.BICUBIC, expand=True).save(os.path.join(OUT, out))
+
+
+if __name__ == "__main__":
+    verdict_card([(True, "8 CORES"), (False, "4 CORES")], "gta_cpu_card.png")
+    print("card done")
