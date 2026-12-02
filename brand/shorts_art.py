@@ -246,3 +246,78 @@ def verdict_card(rows, out):
 if __name__ == "__main__":
     verdict_card([(True, "8 CORES"), (False, "4 CORES")], "gta_cpu_card.png")
     print("card done")
+
+
+def tag(text, out, col=(230, 30, 60), W=560, H=300, rot=-6):
+    """Simple paper price tag with one big price."""
+    img = Image.new("RGBA", (W + 60, H + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    shape = [(110, 20), (W - 10, 20), (W - 10, H - 10), (110, H - 10), (14, H // 2)]
+    d.polygon([(x + 18, y + 18) for x, y in shape], fill=(0, 0, 0, 170))
+    d.polygon(shape, fill=(14, 10, 30, 255))
+    d.polygon([(118, 34), (W - 24, 34), (W - 24, H - 24), (118, H - 24), (34, H // 2)], fill=(250, 244, 230, 255))
+    d.ellipse([66, H // 2 - 20, 106, H // 2 + 20], fill=(14, 10, 30, 255))
+    d.text(((W + 110) // 2, H // 2 + 6), text, font=F(int(H * 0.52)), fill=col + (255,), anchor="mm", stroke_width=5, stroke_fill=(14, 10, 30, 255))
+    img.rotate(rot, resample=Image.BICUBIC, expand=True).save(os.path.join(OUT, out))
+
+
+def round_badge(text, out, stops, S=300, fs=130):
+    img = Image.new("RGBA", (S + 30, S + 30), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([22, 22, S + 22, S + 22], fill=(0, 0, 0, 170)); d.ellipse([0, 0, S, S], fill=(14, 10, 30, 255))
+    d.ellipse([12, 12, S - 12, S - 12], fill=(255, 255, 255, 255))
+    body = vgrad(S - 40, S - 40, stops); m = Image.new("L", body.size, 0); ImageDraw.Draw(m).ellipse([0, 0, body.width - 1, body.height - 1], fill=255)
+    img.paste(body, (20, 20), m)
+    d.text((S // 2, S // 2 + 4), text, font=F(fs), fill=(255, 255, 255, 255), anchor="mm", stroke_width=7, stroke_fill=(14, 10, 30, 255))
+    img.save(os.path.join(OUT, out))
+
+
+def dlss_grid():
+    """3x3 grid; the top-left 2x2 is lit = (2/3)^2 = 44% of the pixels drawn, the rest rebuilt."""
+    s, g = 250, 22; W = 3 * s + 2 * g + 60
+    img = Image.new("RGBA", (W + 24, W + 24), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([24, 24, W + 24, W + 24], 44, fill=(0, 0, 0, 170)); d.rounded_rectangle([0, 0, W, W], 44, fill=(14, 10, 30, 255))
+    for r in range(3):
+        for c in range(3):
+            x, y = 30 + c * (s + g), 30 + r * (s + g)
+            if r < 2 and c < 2:
+                t = vgrad(s, s, [(0, (120, 255, 170)), (1, (20, 190, 110))]); m = Image.new("L", (s, s), 0)
+                ImageDraw.Draw(m).rounded_rectangle([0, 0, s - 1, s - 1], 26, fill=255); img.paste(t, (x, y), m)
+            else:
+                d.rounded_rectangle([x, y, x + s, y + s], 26, fill=(36, 32, 60, 255), outline=(120, 120, 170, 255), width=5)
+                for k in range(-s, s, 34):   # hatching = pixels the upscaler fills in
+                    d.line([(x + max(0, k), y + max(0, -k)), (x + min(s, s + k), y + min(s, s - k))], fill=(90, 90, 140, 255), width=4)
+    d.text((30 + s + g // 2, 30 + s + g // 2), "44%", font=F(170), fill=(255, 255, 255, 255), anchor="mm", stroke_width=10, stroke_fill=(14, 10, 30, 255))
+    img.save(os.path.join(OUT, "dlss_grid.png"))
+
+
+def spike_graph():
+    """Power trace: steady ~350 W with a 1 ms spike to 528 W, dashed limit line."""
+    W, H = 960, 640
+    img = Image.new("RGBA", (W + 24, H + 24), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([24, 24, W + 24, H + 24], 44, fill=(0, 0, 0, 170)); d.rounded_rectangle([0, 0, W, H], 44, fill=(14, 10, 30, 255))
+    d.rounded_rectangle([14, 14, W - 14, H - 14], 34, outline=(80, 80, 120, 255), width=3)
+    y = lambda w: H - 70 - (w - 150) * (H - 170) / (560 - 150)
+    for gx in range(80, W - 40, 110): d.line([(gx, 60), (gx, H - 60)], fill=(255, 255, 255, 22), width=2)
+    pts = []
+    for x in range(60, W - 50, 6):
+        base = 350 + 12 * math.sin(x / 23) + 8 * math.sin(x / 7)
+        if 560 < x < 620: base = 528 - abs(x - 590) * 2.5
+        pts.append((x, y(base)))
+    d.line(pts, fill=(80, 230, 255, 255), width=10, joint="curve")
+    spike = [p for p in pts if 560 < p[0] < 620]; d.line(spike, fill=(255, 50, 80, 255), width=12, joint="curve")
+    for x0 in range(60, W - 60, 46): d.line([(x0, y(450)), (x0 + 24, y(450))], fill=(255, 200, 80, 255), width=6)
+    f = F(46)
+    d.text((70, y(450) - 34), "PSU", font=f, fill=(255, 200, 80, 255), anchor="lm")
+    d.text((80, y(350) + 50), "350 W", font=F(60), fill=(80, 230, 255, 255), anchor="lm", stroke_width=4, stroke_fill=(14, 10, 30, 255))
+    d.text((640, y(528) + 4), "528 W", font=F(84), fill=(255, 70, 100, 255), anchor="lm", stroke_width=6, stroke_fill=(14, 10, 30, 255))
+    img.save(os.path.join(OUT, "spike_graph.png"))
+
+
+if __name__ == "__main__":
+    tag("$230", "tag_230.png"); tag("$490", "tag_490.png", rot=6)
+    round_badge("2×", "badge_2x.png", [(0, (255, 200, 80)), (1, (255, 110, 40))])
+    styled("DDR4", 420, [(0, (120, 220, 255)), (1, (30, 110, 255))]).save(os.path.join(OUT, "ddr4_word.png"))
+    styled("DDR5", 420, [(0, (140, 255, 180)), (1, (20, 190, 110))]).save(os.path.join(OUT, "ddr5_word.png"))
+    dlss_grid(); spike_graph()
+    styled("⅔ × ⅔", 300, [(0, (140, 255, 180)), (1, (20, 170, 255))]).save(os.path.join(OUT, "two_thirds.png"))
+    styled("TRIPPED", 260, [(0, (255, 110, 140)), (1, (215, 20, 70))]).save(os.path.join(OUT, "tripped.png"))
+    print("dec2 art done")
