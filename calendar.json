@@ -217,10 +217,13 @@
       "publish": "2026-12-02T05:00:00-07:00",
       "title": "DDR4 or DDR5 in 2026? RAM Prices Changed the Answer",
       "keyword": "ddr4 vs ddr5",
-      "status": "planned",
+      "status": "scheduled",
       "format": "X vs Y showdown",
       "brief": "Memory shortage: Nov 23, 2026 median DDR5 ~$18/GB vs DDR4 ~$8/GB (RamRadar); 32 GB DDR5 kits ~$430-600. Verdict by platform: keep DDR4 on AM4/LGA1700, DDR5 only if buying AM5/LGA1851. Different angle from 03 (types of RAM).",
-      "teasers": []
+      "teasers": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=EAVD_Mvjico",
+      "thumbnailApproved": "2026-12-01 owner (Canva face-off, 2x)",
+      "note": "Uploaded by a scheduled run that could not push its files; thumbnail made and set Dec 1."
     },
     {
       "slug": "25-psu-wattage-you-need",
