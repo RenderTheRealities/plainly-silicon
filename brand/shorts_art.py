@@ -377,3 +377,12 @@ if __name__ == "__main__":
     styled("5600", 330, [(0, (140, 255, 180)), (1, (20, 190, 110))], label="MT/s").save(os.path.join(OUT, "num_5600.png"))
     styled("3600", 330, [(0, (255, 110, 140)), (1, (215, 20, 70))], label="MT/s").save(os.path.join(OUT, "num_3600.png"))
     print("dec3 art done")
+
+
+if __name__ == "__main__":
+    # 26 Intel vs AMD (Dec 7): CPU prices from the video's sources (TechSpot, late 2026)
+    styled("INTEL", 400, [(0, (120, 200, 255)), (1, (20, 90, 230))]).save(os.path.join(OUT, "intel_word.png"))
+    styled("AMD", 400, [(0, (255, 140, 110)), (1, (220, 40, 40))]).save(os.path.join(OUT, "amd_word.png"))
+    tag("$155", "tag_155.png"); tag("$145", "tag_145.png", rot=6)
+    round_badge("VS", "badge_vs.png", [(0, (255, 200, 80)), (1, (255, 110, 40))], S=300, fs=130)
+    print("dec7 art done")

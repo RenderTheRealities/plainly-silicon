@@ -240,10 +240,13 @@
       "publish": "2026-12-07T05:00:00-07:00",
       "title": "Intel or AMD for a Normal PC? A Clear Answer",
       "keyword": "intel vs amd",
-      "status": "planned",
+      "status": "scheduled",
       "format": "build it for $___",
       "brief": "Two $800 builds, one Intel, one AMD, judged on what a normal person does (games, browsing, upgrades later, power use). Zen 6 and Nova Lake reportedly slipped to 2027: say so, with the month. Upgrade path (AM5 vs LGA1851/new LGA1954) is the deciding point.",
-      "teasers": []
+      "teasers": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=2p0uoR6VPU4",
+      "thumbnailSet": "2026-12-06",
+      "note": "Uploaded by a scheduled run that could not push its files; Canva thumbnail set Dec 6."
     },
     {
       "slug": "20-ethernet-vs-wifi-gaming",
