@@ -230,10 +230,13 @@
       "publish": "2026-12-04T05:00:00-07:00",
       "title": "You Probably Bought Too Big a Power Supply",
       "keyword": "how many watts psu do i need",
-      "status": "planned",
+      "status": "published",
       "format": "what happens if",
       "brief": "What happens if your PSU is too small vs too big. Three real builds with measured draw, transient spikes (ATX 3.x), the 50% load efficiency sweet spot. Must not repeat 10 (how a PSU works) or Short 01s14; this one is a sizing verdict.",
-      "teasers": []
+      "teasers": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=fXoY3LAmoFw",
+      "thumbnailSet": "2026-12-06",
+      "note": "Uploaded by a scheduled run that could not push its files; designed thumbnail (gauge + 450/650/1000 W units) set Dec 6."
     },
     {
       "slug": "26-intel-vs-amd-normal-person",

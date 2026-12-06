@@ -386,3 +386,60 @@ if __name__ == "__main__":
     tag("$155", "tag_155.png"); tag("$145", "tag_145.png", rot=6)
     round_badge("VS", "badge_vs.png", [(0, (255, 200, 80)), (1, (255, 110, 40))], S=300, fs=130)
     print("dec7 art done")
+
+
+def psu_row():
+    """Three PSU units (450 / 650 / 1000 W): 650 gets a green check and glow, 450 amber (tight), 1000 a red X (overkill)."""
+    bw, bh, g = 330, 250, 40
+    W = 3 * bw + 2 * g + 60; H = bh + 120
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    specs = [("450 W", (255, 190, 60), None), ("650 W", (60, 230, 120), True), ("1000 W", (255, 60, 80), False)]
+    for i, (lab, col, ok) in enumerate(specs):
+        x, y = 20 + i * (bw + g), 70
+        if ok: d.rounded_rectangle([x - 14, y - 14, x + bw + 14, y + bh + 14], 34, outline=col + (255,), width=10)
+        d.rounded_rectangle([x + 16, y + 16, x + bw + 16, y + bh + 16], 26, fill=(0, 0, 0, 170))
+        d.rounded_rectangle([x, y, x + bw, y + bh], 26, fill=(14, 10, 30, 255))
+        body = vgrad(bw - 20, bh - 20, [(0, (70, 74, 90)), (1, (34, 36, 48))])
+        m = Image.new("L", body.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, body.width - 1, body.height - 1], 20, fill=255)
+        img.paste(body, (x + 10, y + 10), m)
+        cx, cy, r = x + 95, y + bh // 2, 72                      # fan grille
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(20, 20, 28, 255), outline=(150, 150, 170, 255), width=6)
+        for k in range(6):
+            a = math.radians(k * 60)
+            d.line([(cx, cy), (cx + r * 0.85 * math.cos(a), cy + r * 0.85 * math.sin(a))], fill=(150, 150, 170, 255), width=5)
+        d.text((x + 245, cy), lab.split()[0], font=F(84 if len(lab) < 6 else 68), fill=col + (255,), anchor="mm", stroke_width=4, stroke_fill=(14, 10, 30, 255))
+        d.text((x + 245, cy + 62), "W", font=F(48), fill=(230, 230, 240, 255), anchor="mm")
+        if ok is not None:                                          # check / cross badge on the top edge
+            bx, by = x + bw - 30, y - 10
+            d.ellipse([bx - 52, by - 52, bx + 52, by + 52], fill=(14, 10, 30, 255))
+            d.ellipse([bx - 42, by - 42, bx + 42, by + 42], fill=col + (255,))
+            if ok: d.line([(bx - 20, by + 2), (bx - 4, by + 20), (bx + 24, by - 18)], fill=(255, 255, 255, 255), width=12, joint="curve")
+            else:
+                d.line([(bx - 17, by - 17), (bx + 17, by + 17)], fill=(255, 255, 255, 255), width=12)
+                d.line([(bx + 17, by - 17), (bx - 17, by + 17)], fill=(255, 255, 255, 255), width=12)
+    img.save(os.path.join(OUT, "psu_row.png"))
+
+
+def watt_gauge(value=380, vmax=1000, out="gauge_380w.png"):
+    """Semicircle power gauge 0..vmax with the needle at `value` (the test PC's ~380 W gaming draw)."""
+    W, H = 620, 400; cx, cy, R = W // 2, 340, 270
+    img = Image.new("RGBA", (W + 20, H + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([20, 20, W + 20, H + 20], 40, fill=(0, 0, 0, 170)); d.rounded_rectangle([0, 0, W, H], 40, fill=(14, 10, 30, 255))
+    for k in range(60):                                            # coloured arc green -> amber -> red
+        f = k / 60; a0, a1 = 180 + 180 * f, 180 + 180 * (f + 1 / 60) + 0.5
+        c = (int(60 + 195 * min(1, f * 2)), int(230 - 170 * max(0, f * 2 - 1)), 90)
+        d.arc([cx - R, cy - R, cx + R, cy + R], a0, a1, fill=c + (255,), width=34)
+    for v in (0, 250, 500, 750, 1000):
+        a = math.radians(180 + 180 * v / vmax)
+        d.line([(cx + (R - 50) * math.cos(a), cy + (R - 50) * math.sin(a)), (cx + (R - 24) * math.cos(a), cy + (R - 24) * math.sin(a))], fill=(255, 255, 255, 200), width=5)
+    a = math.radians(180 + 180 * value / vmax)
+    d.line([(cx, cy), (cx + (R - 40) * math.cos(a), cy + (R - 40) * math.sin(a))], fill=(255, 255, 255, 255), width=14)
+    d.ellipse([cx - 22, cy - 22, cx + 22, cy + 22], fill=(255, 255, 255, 255))
+    d.text((cx, cy - 95), f"~{value} W", font=F(84), fill=(255, 255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(14, 10, 30, 255))
+    img.save(os.path.join(OUT, out))
+
+
+if __name__ == "__main__":
+    psu_row(); watt_gauge()
+    styled("650 W", 330, [(0, (140, 255, 180)), (1, (20, 190, 110))]).save(os.path.join(OUT, "word_650w.png"))
+    print("psu art done")
