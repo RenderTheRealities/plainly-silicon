@@ -4,7 +4,7 @@ Usage:
   python3 youtube_upload.py videos/NN-slug --title "..." --publish 2026-11-08T10:00:00-07:00 [--short]
 
 Reads the description and tags from VIDEO_DIR/package.md (sections "## Description" and "## Tags"),
-uploads VIDEO_DIR/final.mp4 and sets VIDEO_DIR/thumbnail.jpg if present.
+uploads VIDEO_DIR/final.mp4 and sets VIDEO_DIR/thumbnail.jpg if present (long videos only; --short never sets one).
 If --publish is in the future, the video is uploaded private and YouTube makes it public at that time.
 Prints JSON with the video id and URL.
 
@@ -62,10 +62,10 @@ def main():
         req = urllib.request.Request(loc, data=f.read(), method="PUT",
                                      headers={"Authorization": f"Bearer {tok}", "Content-Type": "video/mp4"})
     vid = json.load(urllib.request.urlopen(req, timeout=1800))["id"]
-    # 3) custom thumbnail (Canva design + brand_thumb.py logo), long videos and Shorts
+    # 3) custom thumbnail (Canva design + brand_thumb.py logo), long videos only
     thumb = os.path.join(a.vdir, "thumbnail.jpg")
     thumb_ok = None
-    if os.path.exists(thumb):  # long videos and Shorts (custom Short thumbnails show on the channel page and in search)
+    if os.path.exists(thumb) and not a.short:  # long videos only: Shorts get no custom thumbnail (owner, Dec 6, 2026)
         with open(thumb, "rb") as f:
             req = urllib.request.Request(f"{API}/upload/youtube/v3/thumbnails/set?videoId={vid}", data=f.read(),
                                          method="POST", headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"})

@@ -321,3 +321,59 @@ if __name__ == "__main__":
     styled("⅔ × ⅔", 300, [(0, (140, 255, 180)), (1, (20, 170, 255))]).save(os.path.join(OUT, "two_thirds.png"))
     styled("TRIPPED", 260, [(0, (255, 110, 140)), (1, (215, 20, 70))]).save(os.path.join(OUT, "tripped.png"))
     print("dec2 art done")
+
+
+def hud_fps():
+    """FPS-counter HUD: MENU label, huge red 2000 FPS (an uncapped menu runs at thousands of FPS)."""
+    W, H = 900, 560
+    img = Image.new("RGBA", (W + 24, H + 24), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([24, 24, W + 24, H + 24], 44, fill=(0, 0, 0, 170))
+    d.rounded_rectangle([0, 0, W, H], 44, fill=(14, 10, 30, 255))
+    d.rounded_rectangle([14, 14, W - 14, H - 14], 34, outline=(255, 70, 100, 255), width=6)
+    d.text((60, 70), "MENU", font=F(64), fill=(160, 160, 200, 255), anchor="lm")
+    d.ellipse([W - 110, 48, W - 62, 96], fill=(255, 60, 90, 255))          # red "live" dot
+    d.text((W // 2, 300), "2000", font=F(270), fill=(255, 70, 100, 255), anchor="mm", stroke_width=8, stroke_fill=(60, 0, 20, 255))
+    d.text((W // 2, 480), "FPS", font=F(96), fill=(255, 255, 255, 255), anchor="mm")
+    img.save(os.path.join(OUT, "hud_2000fps.png"))
+
+
+def sound_waves():
+    """Three nested arcs (a whine radiating out), drawn for the right side; flip in Canva for the left."""
+    W, H = 360, 560
+    img = Image.new("RGBA", (W + 20, H + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    for k, (r, a) in enumerate(((140, 255), (240, 200), (340, 150))):
+        box = [-r + 20, H // 2 - r + 10, r + 20, H // 2 + r + 10]
+        d.arc([b + 12 for b in box], -50, 50, fill=(0, 0, 0, 150), width=34)
+        d.arc(box, -50, 50, fill=(255, 200, 80, a), width=34)
+    img.save(os.path.join(OUT, "sound_waves.png"))
+
+
+def ram_sticks(n, out):
+    """n RAM sticks side by side: green PCB, black chips, gold contacts, dark outline + shadow."""
+    sw, sh, g = 120, 520, 40
+    W = n * sw + (n - 1) * g + 40
+    img = Image.new("RGBA", (W + 24, sh + 64), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    for i in range(n):
+        x = 20 + i * (sw + g); y = 20
+        d.rounded_rectangle([x + 16, y + 16, x + sw + 16, y + sh + 16], 14, fill=(0, 0, 0, 160))
+        d.rounded_rectangle([x, y, x + sw, y + sh], 14, fill=(14, 10, 30, 255))
+        pcb = vgrad(sw - 16, sh - 16, [(0, (60, 200, 120)), (1, (20, 120, 70))])
+        m = Image.new("L", pcb.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, pcb.width - 1, pcb.height - 1], 10, fill=255)
+        img.paste(pcb, (x + 8, y + 8), m)
+        for c in range(5):
+            cy = y + 40 + c * 82
+            d.rounded_rectangle([x + 24, cy, x + sw - 24, cy + 60], 6, fill=(25, 25, 30, 255))
+        for c in range(9):
+            cy = y + 34 + c * 50
+            d.rectangle([x + sw - 14, cy, x + sw - 2, cy + 30], fill=(255, 200, 80, 255))
+        d.rectangle([x + 8, y + sh // 2 - 14, x + 18, y + sh // 2 + 14], fill=(14, 10, 30, 255))   # key notch
+    img.save(os.path.join(OUT, out))
+
+
+if __name__ == "__main__":
+    hud_fps(); sound_waves(); ram_sticks(2, "sticks_2.png"); ram_sticks(4, "sticks_4.png")
+    round_badge("CAP IT", "badge_capit.png", [(0, (120, 255, 170)), (1, (20, 170, 110))], S=360, fs=96)
+    round_badge("2 > 4", "badge_2gt4.png", [(0, (255, 200, 80)), (1, (255, 110, 40))], S=300, fs=92)
+    styled("5600", 330, [(0, (140, 255, 180)), (1, (20, 190, 110))], label="MT/s").save(os.path.join(OUT, "num_5600.png"))
+    styled("3600", 330, [(0, (255, 110, 140)), (1, (215, 20, 70))], label="MT/s").save(os.path.join(OUT, "num_3600.png"))
+    print("dec3 art done")
