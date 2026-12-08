@@ -114,14 +114,14 @@ footer a{color:var(--muted)}
   background:var(--glass);
   -webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.05);backdrop-filter:blur(22px) saturate(180%) brightness(1.05);
   border:1px solid var(--glass-edge);
-  box-shadow:var(--shadow),inset 0 1px 0 var(--glass-hi),inset 0 -8px 20px rgba(255,255,255,.04);
+  box-shadow:inset 0 1px 0 var(--glass-hi);
   transition:transform .45s cubic-bezier(.2,.9,.25,1.15),opacity .3s;
   animation:dock-in .8s cubic-bezier(.2,.9,.25,1.2) both;
   --mx:50%;--my:-20%;
 }
 .dock.hide{transform:translateY(140%);opacity:0}
-.dock::before{ /* moving specular highlight */
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+.dock::before{ /* moving specular highlight (disabled: looked like a smudge) */
+  content:none;position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:radial-gradient(160px 80px at var(--mx) var(--my),rgba(255,255,255,.35),transparent 70%);
   mix-blend-mode:soft-light;
 }
@@ -144,7 +144,7 @@ footer a{color:var(--muted)}
 .dock-ind{
   position:absolute;z-index:0;left:0;top:6px;bottom:6px;width:0;border-radius:20px;
   background:linear-gradient(180deg,color-mix(in srgb,var(--cyan) 85%,#fff),var(--cyan));
-  box-shadow:0 6px 18px color-mix(in srgb,var(--cyan) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
   transition:transform .55s cubic-bezier(.3,1.5,.4,1),width .45s cubic-bezier(.3,1.4,.4,1),opacity .2s;
 }
 .dock-ind.squish{animation:squish .5s ease}
