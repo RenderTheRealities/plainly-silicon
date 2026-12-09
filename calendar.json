@@ -254,32 +254,41 @@
     {
       "slug": "20-ethernet-vs-wifi-gaming",
       "publish": "2026-12-09T05:00:00-07:00",
-      "title": "Lag Isn't Your Wi-Fi's Fault (Usually)",
+      "title": "Ethernet vs Wi-Fi for Gaming? Lag Usually Isn't Wi-Fi",
       "keyword": "ethernet vs wifi for gaming",
-      "status": "planned",
+      "status": "scheduled",
       "working_title_old": "Ethernet vs Wi-Fi for Gaming: Where Lag Really Comes From",
       "format": "myth vs fact",
-      "teasers": []
+      "teasers": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=LwZrvn4T16U",
+      "thumbnailSet": "set at upload by the long-video run",
+      "note": "Uploaded by a scheduled run that could not push its files; recorded Dec 9 from the channel API."
     },
     {
       "slug": "28-is-8gb-vram-enough",
       "publish": "2026-12-11T05:00:00-07:00",
-      "title": "8 GB of VRAM in 2026: Enough Only If...",
+      "title": "Is 8 GB of VRAM Enough in 2026? Only If...",
       "keyword": "is 8gb vram enough",
-      "status": "planned",
+      "status": "scheduled",
       "format": "debunk",
       "brief": "Must not repeat 11 (what VRAM is). This one is the verdict: 1080p medium fine (5060 Ti 8 vs 16 GB within ~2% at 1080p medium), 1440p ultra/RT not (~18-40% gap). Name which cards to skip at what price.",
-      "teasers": []
+      "teasers": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=zk22u_VxFeM",
+      "thumbnailSet": "set at upload by the long-video run",
+      "note": "Uploaded by a scheduled run that could not push its files; recorded Dec 9 from the channel API."
     },
     {
       "slug": "13-boot-process",
       "publish": "2026-12-14T05:00:00-07:00",
-      "title": "What Happens in the First Second After You Hit Power",
+      "title": "What Your PC Does Before Windows Even Starts",
       "keyword": "how a computer boots",
-      "status": "planned",
+      "status": "scheduled",
       "working_title_old": "What Happens When You Press the Power Button (Boot Process Explained)",
       "format": "what happens if",
-      "teasers": []
+      "teasers": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=ATkYqPk0H3w",
+      "thumbnailSet": "set at upload by the long-video run",
+      "note": "Uploaded by a scheduled run that could not push its files; recorded Dec 9 from the channel API."
     },
     {
       "slug": "14-motherboard-chipsets-explained",
