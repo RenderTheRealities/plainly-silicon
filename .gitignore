@@ -8,3 +8,4 @@ preview_*.png
 __pycache__/
 .media-worktree/
 *.log
+videos/*/thumbnail_raw.png
