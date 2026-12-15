@@ -163,7 +163,39 @@ def cover_boot():
     return c
 
 
-COVERS = {"20-ethernet-vs-wifi-gaming": cover_ethernet, "28-is-8gb-vram-enough": cover_vram, "13-boot-process": cover_boot}
+# ---------- 4. Motherboard chipsets: tier list (S = B850/B650 ... F = flagships) + $600 = $130 same frames ----------
+def tier_list():
+    rows = [("S", "B850  B650", (255, 90, 110)), ("A", "B860", (255, 170, 70)), ("B", "X870  Z890", (250, 220, 80)),
+            ("C", "A620  H810", (120, 220, 120)), ("F", "X870E", (120, 150, 255))]
+    TW, rh = 1180, 196; TH = rh * len(rows) + 20
+    img = Image.new("RGBA", (TW + 40, TH + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    shadowed_box(d, (0, 0, TW, TH), 30, (22, 16, 36, 255), sh=24)
+    for i, (t, chips, col) in enumerate(rows):
+        y = 10 + i * rh
+        d.rounded_rectangle([16, y + 8, 210, y + rh - 8], 20, fill=col + (255,), outline=INK + (255,), width=6)
+        d.text((113, y + rh // 2), t, font=F(130), fill=INK + (255,), anchor="mm")
+        if i: d.line([(230, y), (TW - 20, y)], fill=(255, 255, 255, 40), width=3)
+        d.text((260, y + rh // 2), chips, font=F(96), fill=(255, 255, 255, 255), anchor="lm", stroke_width=5, stroke_fill=INK + (255,))
+    return img
+
+
+def cover_motherboard():
+    from shorts_art import tag
+    c = background((30, 12, 36), (8, 6, 20), (255, 80, 140), gx=0.25)
+    place(c, tier_list(), 70, 120, w=1260)
+    tag("$600", "tag_600.png", col=(225, 30, 60), W=640, H=320, rot=8)
+    tag("$130", "tag_130.png", col=(30, 170, 90), W=640, H=320, rot=-6)
+    place(c, os.path.join(OUT, "tag_600.png"), 1440, 120, w=640)
+    place(c, os.path.join(OUT, "tag_130.png"), 1440, 560, w=640)
+    round_badge("=", "badge_eq.png", [(0, (140, 245, 255)), (1, (40, 150, 255))], S=260, fs=170)
+    place(c, os.path.join(OUT, "badge_eq.png"), 2120, 380, w=240)
+    word = styled("SAME FPS", 200, [(0, (140, 245, 255)), (1, (40, 150, 255))])
+    place(c, word, 1420, 980, w=960)
+    return c
+
+
+COVERS = {"14-motherboard-chipsets-explained": cover_motherboard,
+"20-ethernet-vs-wifi-gaming": cover_ethernet, "28-is-8gb-vram-enough": cover_vram, "13-boot-process": cover_boot}
 
 if __name__ == "__main__":
     for slug, fn in COVERS.items():

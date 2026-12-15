@@ -295,10 +295,13 @@
       "publish": "2026-12-16T05:00:00-07:00",
       "title": "B, X or Z Motherboard? Most People Overpay",
       "keyword": "motherboard chipset explained",
-      "status": "planned",
+      "status": "scheduled",
       "working_title_old": "Motherboard Chipsets Explained: What B, X and Z Really Mean",
       "format": "tier list",
-      "teasers": []
+      "teasers": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=8h4a-y22EyY",
+      "thumbnailSet": "2026-12-14 (designed cover, brand/long_covers.py)",
+      "note": "Uploaded by a scheduled run that could not push its files; recorded Dec 14 from the channel API."
     },
     {
       "slug": "15-air-vs-liquid-cooling",
