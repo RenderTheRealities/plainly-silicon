@@ -194,7 +194,57 @@ def cover_motherboard():
     return c
 
 
-COVERS = {"14-motherboard-chipsets-explained": cover_motherboard,
+# ---------- 5. AIO vs air cooler: face-off, $33 tower vs $125 360 mm AIO, "3-6 °C" gap badge on the seam ----------
+def fan(d, cx, cy, r, ring=(150, 150, 170)):
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(20, 20, 28, 255), outline=ring + (255,), width=8)
+    for k in range(7):
+        a = math.radians(k * 360 / 7)
+        d.pieslice([cx - r + 14, cy - r + 14, cx + r - 14, cy + r - 14], math.degrees(a), math.degrees(a) + 30, fill=(70, 74, 96, 255))
+    d.ellipse([cx - r * 0.28, cy - r * 0.28, cx + r * 0.28, cy + r * 0.28], fill=(40, 42, 56, 255), outline=ring + (255,), width=5)
+
+
+def air_tower():
+    TW, TH = 760, 900
+    img = Image.new("RGBA", (TW + 40, TH + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    shadowed_box(d, (80, 40, 680, 860), 24, (190, 196, 210, 255), sh=26)
+    for y in range(70, 840, 26): d.line([(96, y), (664, y)], fill=(120, 126, 142, 255), width=8)     # fin stack
+    for x in (230, 330, 430, 530): d.rounded_rectangle([x - 14, 0, x + 14, 60], 8, fill=(220, 140, 70, 255), outline=INK + (255,), width=4)
+    d.rounded_rectangle([40, 170, 720, 730], 40, fill=INK + (255,))                                    # front fan frame
+    fan(d, 380, 450, 250)
+    return img
+
+
+def aio_rad():
+    RW, RH = 1050, 760
+    img = Image.new("RGBA", (RW + 40, RH + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.line([(300, 330), (300, 520), (240, 620)], fill=INK + (255,), width=46); d.line([(420, 330), (420, 540), (470, 640)], fill=INK + (255,), width=46)
+    d.line([(300, 330), (300, 520), (240, 620)], fill=(40, 40, 52, 255), width=34); d.line([(420, 330), (420, 540), (470, 640)], fill=(40, 40, 52, 255), width=34)
+    shadowed_box(d, (20, 20, RW - 20, 340), 30, (30, 32, 44, 255), sh=24)                             # 360 mm radiator, 3 fans
+    for k in range(3): fan(d, 190 + k * 335, 180, 140, ring=(90, 200, 255))
+    shadowed_box(d, (190, 560, 530, 760 - 20), 36, (40, 42, 58, 255), sh=20)                          # pump block
+    d.ellipse([300, 590, 420, 710], fill=(90, 200, 255, 255), outline=INK + (255,), width=6)
+    return img
+
+
+def cover_cooling():
+    from shorts_art import tag
+    c = background((14, 18, 34), (6, 8, 18), (255, 140, 60), gx=0.22)
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([1500, 200, 2700, 1400], fill=(60, 160, 255, 110))
+    c = Image.alpha_composite(c, glow.filter(ImageFilter.GaussianBlur(240)))
+    d = ImageDraw.Draw(c)
+    d.line([(1180, 0), (1080, H)], fill=(255, 255, 255, 230), width=14)                               # face-off seam
+    place(c, air_tower(), 170, 330, w=760)
+    place(c, aio_rad(), 1330, 420, w=1080)
+    tag("$33", "tag_33.png", col=(30, 170, 90), W=560, H=300, rot=-8)
+    tag("$125", "tag_125.png", col=(225, 30, 60), W=600, H=300, rot=6)
+    place(c, os.path.join(OUT, "tag_33.png"), 120, 60, w=560)
+    place(c, os.path.join(OUT, "tag_125.png"), 1600, 60, w=600)
+    round_badge("3-6°", "badge_36c.png", [(0, (255, 210, 90)), (1, (255, 120, 40))], S=420, fs=130)
+    place(c, os.path.join(OUT, "badge_36c.png"), 900, 470, w=420)
+    return c
+
+
+COVERS = {"15-air-vs-liquid-cooling": cover_cooling, "14-motherboard-chipsets-explained": cover_motherboard,
 "20-ethernet-vs-wifi-gaming": cover_ethernet, "28-is-8gb-vram-enough": cover_vram, "13-boot-process": cover_boot}
 
 if __name__ == "__main__":

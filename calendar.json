@@ -308,10 +308,13 @@
       "publish": "2026-12-18T05:00:00-07:00",
       "title": "AIO vs Air Cooler: The Cheaper One Usually Wins",
       "keyword": "air cooler vs aio",
-      "status": "planned",
+      "status": "scheduled",
       "working_title_old": "Air Cooler vs AIO Liquid Cooler: Which Really Keeps Your CPU Cooler?",
       "format": "X vs Y showdown",
-      "teasers": []
+      "teasers": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=Kkx9eAytYcY",
+      "thumbnailSet": "2026-12-17 (designed cover, brand/long_covers.py)",
+      "note": "Uploaded by a scheduled run that could not push its files; recorded Dec 17 from the channel API."
     },
     {
       "slug": "16-monitor-panels-explained",
