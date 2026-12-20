@@ -7,10 +7,8 @@ NAVY2 = (17, 27, 46)
 CYAN = (34, 211, 238)
 AMBER = (245, 158, 11)
 WHITE = (229, 231, 235)
-MUTED = (120, 135, 160)
 FD = "/usr/share/fonts/opentype/inter/"
 TITLE = FD + "InterDisplay-Bold.otf"
-SEMI = FD + "Inter-SemiBold.otf"
 REG = FD + "Inter-Regular.otf"
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 
