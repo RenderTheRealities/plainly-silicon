@@ -319,22 +319,26 @@
     {
       "slug": "16-monitor-panels-explained",
       "publish": "2026-12-21T05:00:00-07:00",
-      "title": "IPS, VA or OLED? Pick the Right Monitor Panel",
+      "title": "IPS, VA or OLED? A $300 OLED Changed the Answer",
       "keyword": "ips vs va vs oled",
-      "status": "planned",
+      "status": "published",
       "working_title_old": "IPS vs VA vs OLED: How Monitor Panels Actually Work",
       "format": "myth vs fact",
-      "teasers": []
+      "teasers": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=UeVUnjFg6lk",
+      "note": "Uploaded by a scheduled run that could not push; recorded Dec 22."
     },
     {
       "slug": "17-pcie-lanes-explained",
       "publish": "2026-12-23T05:00:00-07:00",
       "title": "Adding an SSD Can Slow Your GPU. Here's When",
       "keyword": "pcie lanes explained",
-      "status": "planned",
+      "status": "scheduled",
       "working_title_old": "PCIe Lanes Explained: Why Adding an SSD Can Slow Your GPU",
       "format": "what happens if",
-      "teasers": []
+      "teasers": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=ZOc8ovc9rQI",
+      "note": "Uploaded by a scheduled run that could not push; recorded Dec 22."
     },
     {
       "slug": "18-integrated-vs-dedicated-graphics",
@@ -367,34 +371,37 @@
       "teasers": []
     },
     {
-      "slug": "21-shader-compilation-stutter",
+      "slug": "32-used-gpu-worth-it",
       "publish": "2027-01-01T05:00:00-07:00",
-      "title": "Why New PC Games Stutter (It's Not Your GPU)",
-      "keyword": "shader compilation stutter",
+      "title": "Is a Used GPU Worth It in 2027? What to Check",
+      "keyword": "is a used gpu worth it",
       "status": "planned",
-      "working_title_old": "Why New PC Games Stutter: Shader Compilation Explained",
-      "format": "debunk",
-      "teasers": []
+      "format": "X vs Y showdown",
+      "teasers": [],
+      "brief": "Buying decision: used vs new at the same price (e.g. used RTX 3080 / RX 6800 vs new RTX 5060 / RX 9060 XT), with current prices, warranty, power draw and the 5 checks before paying. Verdict names which used cards are good buys and which to skip.",
+      "replaced": "21-shader-compilation-stutter (owner growth reset, Dec 22, 2026: buying topics only)"
     },
     {
-      "slug": "22-ssd-lifespan-tbw",
+      "slug": "33-16gb-ram-enough-2027",
       "publish": "2027-01-04T05:00:00-07:00",
-      "title": "Your SSD Will Outlive Your PC. Here's the Math",
-      "keyword": "ssd lifespan",
-      "status": "planned",
-      "working_title_old": "How Long Do SSDs Actually Last? (TBW Explained)",
-      "format": "what happens if",
-      "teasers": []
-    },
-    {
-      "slug": "29-thermal-throttling",
-      "publish": "2027-01-06T05:00:00-07:00",
-      "title": "Is Your PC Slowing Down Because It's Too Hot?",
-      "keyword": "thermal throttling",
+      "title": "Is 16 GB of RAM Still Enough for Gaming in 2027?",
+      "keyword": "is 16gb ram enough",
       "status": "planned",
       "format": "debunk",
       "teasers": [],
-      "brief": "From Studio Nov 24, 2026: concrete component questions keep viewers. How CPUs/GPUs throttle, how to see it (HWiNFO clocks vs temps), and the fixes that actually work."
+      "brief": "Buying decision: 16 vs 32 GB with current DDR5 kit prices, which games and habits (browser, Discord, streaming) push past 16 GB, 1% lows not averages. Must not repeat Short 'Does 32 GB of RAM Give More FPS Than 16?' angle; this is the buy verdict.",
+      "replaced": "22-ssd-lifespan-tbw (owner growth reset, Dec 22, 2026: buying topics only)"
+    },
+    {
+      "slug": "34-upgrade-cpu-or-gpu-first",
+      "publish": "2027-01-06T05:00:00-07:00",
+      "title": "Upgrade Your CPU or GPU First? A Simple Test",
+      "keyword": "should i upgrade cpu or gpu",
+      "status": "planned",
+      "format": "what happens if",
+      "teasers": [],
+      "brief": "Buying decision: a 2-minute check (GPU usage in game) decides which part to buy; three example PCs with prices for the right upgrade. Different from 'Bottlenecks Explained' (Nov 16): this is the spend-your-money verdict.",
+      "replaced": "29-thermal-throttling (owner growth reset, Dec 22, 2026: buying topics only)"
     },
     {
       "slug": "30-case-fans-gpu-temps",
