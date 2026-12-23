@@ -244,7 +244,51 @@ def cover_cooling():
     return c
 
 
-COVERS = {"15-air-vs-liquid-cooling": cover_cooling, "14-motherboard-chipsets-explained": cover_motherboard,
+# ---------- 6. SSD steals GPU lanes: x16 lane bar with half the lanes cut + M.2 stick + "-1%" badge ----------
+def lane_bar():
+    """GPU slot drawn as 16 lanes: 8 lit green, 8 cut red, x16 crossed out -> x8."""
+    BW, BH = 1500, 560
+    img = Image.new("RGBA", (BW + 40, BH + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    shadowed_box(d, (0, 0, BW, BH), 40, (24, 28, 44, 255), sh=26)
+    d.text((60, 85), "GPU SLOT", font=F(70), fill=(190, 200, 225, 255), anchor="lm")
+    lw = (BW - 120) / 16
+    for k in range(16):
+        x0 = 60 + k * lw + 8; x1 = 60 + (k + 1) * lw - 8
+        lit = k < 8
+        col = (40, 220, 120) if lit else (90, 30, 44)
+        d.rounded_rectangle([x0, 170, x1, 430], 12, fill=col + (255,), outline=INK + (255,), width=5)
+    d.line([(60 + 8 * lw + 20, 150), (BW - 60, 450)], fill=(235, 40, 70, 255), width=22)
+    d.line([(60 + 8 * lw + 20, 450), (BW - 60, 150)], fill=(235, 40, 70, 255), width=22)
+    d.text((60, 500), "x16", font=F(80), fill=(150, 150, 170, 255), anchor="lm")
+    d.line([(55, 500), (205, 500)], fill=(235, 40, 70, 255), width=12)
+    d.text((240, 500), "x8", font=F(96), fill=(40, 220, 120, 255), anchor="lm", stroke_width=5, stroke_fill=INK + (255,))
+    return img
+
+
+def m2_stick():
+    img = Image.new("RGBA", (1100, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    shadowed_box(d, (20, 40, 1040, 240), 18, (20, 90, 60, 255), sh=20)
+    for k in range(3): d.rounded_rectangle([110 + k * 270, 80, 330 + k * 270, 200], 10, fill=(30, 30, 40, 255))
+    for k in range(10): d.rectangle([1040, 70 + k * 16, 1080, 80 + k * 16], fill=(240, 190, 70, 255))
+    d.text((220, 140), "M.2", font=F(80), fill=(255, 255, 255, 255), anchor="mm")
+    d.text((490, 140), "SSD", font=F(80), fill=(255, 255, 255, 255), anchor="mm")
+    return img.rotate(8, resample=Image.BICUBIC, expand=True)
+
+
+def cover_pcie():
+    c = background((8, 24, 30), (4, 10, 16), (40, 220, 160), gx=0.3)
+    word = styled("HALF LANES", 230, [(0, (120, 255, 190)), (1, (30, 190, 110))])
+    place(c, word, 90, 90, w=1500)
+    place(c, lane_bar(), 90, 470, w=1700)
+    place(c, m2_stick(), 1560, 250, w=860)
+    round_badge("-1%", "badge_1pct.png", [(0, (255, 210, 90)), (1, (255, 120, 40))], S=420, fs=140)
+    place(c, os.path.join(OUT, "badge_1pct.png"), 1880, 560, w=460)
+    d = ImageDraw.Draw(c)
+    d.text((2110, 1070), "IN GAMES", font=F(70), fill=(255, 255, 255, 240), anchor="mm", stroke_width=6, stroke_fill=INK + (255,))
+    return c
+
+
+COVERS = {"17-pcie-lanes-explained": cover_pcie, "15-air-vs-liquid-cooling": cover_cooling, "14-motherboard-chipsets-explained": cover_motherboard,
 "20-ethernet-vs-wifi-gaming": cover_ethernet, "28-is-8gb-vram-enough": cover_vram, "13-boot-process": cover_boot}
 
 if __name__ == "__main__":
