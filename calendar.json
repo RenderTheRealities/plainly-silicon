@@ -344,12 +344,15 @@
     {
       "slug": "18-integrated-vs-dedicated-graphics",
       "publish": "2026-12-25T05:00:00-07:00",
-      "title": "Do You Even Need a Graphics Card?",
+      "title": "Do You Even Need a Graphics Card in 2027?",
       "keyword": "integrated vs dedicated graphics",
-      "status": "planned",
+      "status": "scheduled",
       "working_title_old": "Integrated vs Dedicated Graphics: What Your CPU's GPU Can Really Do",
       "format": "debunk",
-      "teasers": []
+      "teasers": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=m1HTHUSzRiY",
+      "thumbnailSet": "2026-12-24 (designed cover)",
+      "note": "Uploaded by a scheduled run that could not push; recorded Dec 24."
     },
     {
       "slug": "19-hdmi-vs-displayport",

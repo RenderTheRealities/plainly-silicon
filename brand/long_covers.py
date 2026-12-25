@@ -288,7 +288,40 @@ def cover_pcie():
     return c
 
 
-COVERS = {"17-pcie-lanes-explained": cover_pcie, "15-air-vs-liquid-cooling": cover_cooling, "14-motherboard-chipsets-explained": cover_motherboard,
+# ---------- 7. Do you need a graphics card: face-off, $186 8600G alone vs $371 7500F + used RX 6600 ----------
+def gpu_card():
+    GW, GH = 1000, 470
+    img = Image.new("RGBA", (GW + 40, GH + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rectangle([60, GH - 40, 520, GH + 10], fill=(240, 190, 70, 255), outline=INK + (255,), width=5)   # PCIe fingers
+    for k in range(18): d.line([(80 + k * 24, GH - 30), (80 + k * 24, GH)], fill=(190, 140, 40, 255), width=6)
+    shadowed_box(d, (20, 20, GW - 20, GH - 40), 36, (40, 44, 60, 255), sh=24)
+    for cx in (270, 730): fan(d, cx, (GH - 20) // 2, 170, ring=(255, 110, 120))
+    return img
+
+
+def cover_gpu_needed():
+    from shorts_art import tag, chip_badge
+    c = background((22, 12, 36), (8, 6, 18), (60, 200, 255), gx=0.22)
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([1500, 200, 2700, 1400], fill=(255, 70, 110, 100))
+    c = Image.alpha_composite(c, glow.filter(ImageFilter.GaussianBlur(240)))
+    d = ImageDraw.Draw(c)
+    d.line([(1120, 0), (1020, H)], fill=(255, 255, 255, 230), width=14)                               # face-off seam
+    word = styled("CHIP ONLY", 200, [(0, (140, 240, 255)), (1, (60, 140, 255))])
+    place(c, word, 70, 70, w=960)
+    chip_badge("8600G", "chip_8600g.png", size=520)
+    place(c, os.path.join(OUT, "chip_8600g.png"), 200, 420, w=600)
+    tag("$186", "tag_186.png", col=(30, 170, 90), W=560, H=300, rot=-8)
+    place(c, os.path.join(OUT, "tag_186.png"), 140, 1040, w=520)
+    chip_badge("7500F", "chip_7500f.png", size=520)
+    place(c, os.path.join(OUT, "chip_7500f.png"), 1260, 120, w=420)
+    d.text((1760, 330), "+", font=F(220), fill=(255, 255, 255, 255), anchor="mm", stroke_width=8, stroke_fill=INK + (255,))
+    place(c, gpu_card(), 1340, 560, w=1060)
+    tag("$371", "tag_371.png", col=(225, 30, 60), W=600, H=300, rot=6)
+    place(c, os.path.join(OUT, "tag_371.png"), 1820, 200, w=520)
+    return c
+
+
+COVERS = {"18-integrated-vs-dedicated-graphics": cover_gpu_needed, "17-pcie-lanes-explained": cover_pcie, "15-air-vs-liquid-cooling": cover_cooling, "14-motherboard-chipsets-explained": cover_motherboard,
 "20-ethernet-vs-wifi-gaming": cover_ethernet, "28-is-8gb-vram-enough": cover_vram, "13-boot-process": cover_boot}
 
 if __name__ == "__main__":

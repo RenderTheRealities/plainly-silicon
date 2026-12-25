@@ -209,7 +209,9 @@ def chip_badge(label, out, size=420):
     body = vgrad(c1 - c0 - 24, c1 - c0 - 24, [(0, (90, 220, 255)), (1, (60, 90, 240))])
     m = Image.new("L", body.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, body.width - 1, body.height - 1], 24, fill=255)
     img.paste(body, (c0 + 12, c0 + 12), m)
-    d.text(((c0 + c1) // 2, (c0 + c1) // 2), label, font=F(int(S * 0.24)), fill=(14, 10, 30, 255), anchor="mm")
+    fs = int(S * 0.24)
+    while fs > 20 and d.textlength(label, font=F(fs)) > (c1 - c0) - 50: fs -= 4      # shrink long labels to fit
+    d.text(((c0 + c1) // 2, (c0 + c1) // 2), label, font=F(fs), fill=(14, 10, 30, 255), anchor="mm")
     img.save(os.path.join(OUT, out))
 
 
