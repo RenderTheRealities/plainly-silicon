@@ -321,7 +321,43 @@ def cover_gpu_needed():
     return c
 
 
-COVERS = {"18-integrated-vs-dedicated-graphics": cover_gpu_needed, "17-pcie-lanes-explained": cover_pcie, "15-air-vs-liquid-cooling": cover_cooling, "14-motherboard-chipsets-explained": cover_motherboard,
+# ---------- 8. HDMI vs DisplayPort: same 1440p monitor, HDMI plug 144 Hz (red) vs DisplayPort plug 180 Hz (green) ----------
+def plug(kind, col):
+    """Cable plug seen face-on: HDMI is a trapezoid, DisplayPort has one cut corner."""
+    PW, PH = 760, 900
+    img = Image.new("RGBA", (PW + 40, PH + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.line([(PW // 2, PH - 260), (PW // 2, PH + 20)], fill=INK + (255,), width=150)             # cable
+    d.line([(PW // 2, PH - 260), (PW // 2, PH + 20)], fill=(50, 52, 66, 255), width=124)
+    shadowed_box(d, (120, 300, PW - 120, PH - 230), 40, (48, 50, 66, 255), sh=24)               # boot
+    if kind == "hdmi":
+        shell = [(70, 40), (PW - 70, 40), (PW - 70, 200), (PW - 150, 300), (150, 300), (70, 200)]
+    else:
+        shell = [(70, 40), (PW - 70, 40), (PW - 70, 300), (190, 300), (70, 180)]
+    d.polygon([(x + 22, y + 22) for x, y in shell], fill=(0, 0, 0, 170))
+    d.polygon(shell, fill=(200, 205, 220, 255), outline=INK + (255,))
+    inner = [(x + (18 if x < PW / 2 else -18), y + (18 if y < 150 else -18)) for x, y in shell]
+    d.polygon(inner, fill=(30, 30, 40, 255))
+    for k in range(10): d.rectangle([140 + k * 50, 120, 166 + k * 50, 200], fill=(240, 190, 70, 255))
+    d.text((PW // 2, 470), "HDMI" if kind == "hdmi" else "DP", font=F(140), fill=col + (255,), anchor="mm", stroke_width=6, stroke_fill=INK + (255,))
+    return img
+
+
+def cover_hdmi_dp():
+    c = background((30, 10, 24), (10, 6, 16), (255, 60, 90), gx=0.2)
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([1400, 100, 2700, 1400], fill=(40, 220, 130, 100))
+    c = Image.alpha_composite(c, glow.filter(ImageFilter.GaussianBlur(240)))
+    d = ImageDraw.Draw(c)
+    d.line([(1330, 0), (1230, H)], fill=(255, 255, 255, 230), width=14)                           # face-off seam
+    word = styled("SAME SCREEN", 170, [(0, (255, 255, 255)), (1, (200, 205, 230))])
+    place(c, word, 560, 40, w=1440)
+    place(c, plug("hdmi", (255, 120, 140)), 80, 340, w=640)
+    place(c, styled("144", 300, [(0, (255, 130, 150)), (1, (215, 20, 60))], label="Hz"), 700, 640, w=520)
+    place(c, plug("dp", (120, 255, 170)), 1380, 340, w=640)
+    place(c, styled("180", 300, [(0, (140, 255, 190)), (1, (30, 190, 100))], label="Hz"), 1980, 400, w=540)
+    return c
+
+
+COVERS = {"19-hdmi-vs-displayport": cover_hdmi_dp, "18-integrated-vs-dedicated-graphics": cover_gpu_needed, "17-pcie-lanes-explained": cover_pcie, "15-air-vs-liquid-cooling": cover_cooling, "14-motherboard-chipsets-explained": cover_motherboard,
 "20-ethernet-vs-wifi-gaming": cover_ethernet, "28-is-8gb-vram-enough": cover_vram, "13-boot-process": cover_boot}
 
 if __name__ == "__main__":

@@ -357,12 +357,15 @@
     {
       "slug": "19-hdmi-vs-displayport",
       "publish": "2026-12-28T05:00:00-07:00",
-      "title": "HDMI or DisplayPort? Your Monitor Cares",
+      "title": "HDMI or DisplayPort? The Wrong One Can Cost You 36 Hz",
       "keyword": "hdmi vs displayport",
-      "status": "planned",
+      "status": "scheduled",
       "working_title_old": "HDMI vs DisplayPort: Which Cable Your Monitor Actually Needs",
       "format": "X vs Y showdown",
-      "teasers": []
+      "teasers": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=bUiTEeND3gc",
+      "thumbnailSet": "2026-12-27 (designed cover)",
+      "note": "Uploaded by a scheduled run that could not push; recorded Dec 27."
     },
     {
       "slug": "27-new-pc-feels-slower",
