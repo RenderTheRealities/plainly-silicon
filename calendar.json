@@ -390,7 +390,10 @@
       "format": "X vs Y showdown",
       "teasers": [],
       "brief": "Buying decision: used vs new at the same price (e.g. used RTX 3080 / RX 6800 vs new RTX 5060 / RX 9060 XT), with current prices, warranty, power draw and the 5 checks before paying. Verdict names which used cards are good buys and which to skip.",
-      "replaced": "21-shader-compilation-stutter (owner growth reset, Dec 22, 2026: buying topics only)"
+      "replaced": "21-shader-compilation-stutter (owner growth reset, Dec 22, 2026: buying topics only)",
+      "thumbnailSet": "2026-12-30",
+      "thumbnailSource": "gemini-art + code overlay",
+      "videoId": "2WE7it4Yois"
     },
     {
       "slug": "27-new-pc-feels-slower",
