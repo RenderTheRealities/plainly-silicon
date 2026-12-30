@@ -357,7 +357,27 @@ def cover_hdmi_dp():
     return c
 
 
-COVERS = {"19-hdmi-vs-displayport": cover_hdmi_dp, "18-integrated-vs-dedicated-graphics": cover_gpu_needed, "17-pcie-lanes-explained": cover_pcie, "15-air-vs-liquid-cooling": cover_cooling, "14-motherboard-chipsets-explained": cover_motherboard,
+# ---------- 9. Is 16 GB enough: face-off, 16 GB kit you already own (green) vs 32 GB DDR5 kit at $439 (red tag) ----------
+def cover_16gb():
+    from shorts_art import tag, ram_sticks
+    c = background((10, 26, 22), (6, 10, 12), (40, 220, 130), gx=0.2)
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([1450, 150, 2700, 1400], fill=(255, 60, 90, 95))
+    c = Image.alpha_composite(c, glow.filter(ImageFilter.GaussianBlur(240)))
+    d = ImageDraw.Draw(c)
+    d.line([(1290, 0), (1190, H)], fill=(255, 255, 255, 230), width=14)                           # face-off seam
+    place(c, styled("BUY NOTHING", 190, [(0, (140, 255, 190)), (1, (30, 190, 100))]), 60, 60, w=1110)
+    ram_sticks(2, "sticks_2.png")
+    sticks = Image.open(os.path.join(OUT, "sticks_2.png")).convert("RGBA").rotate(90, expand=True)
+    place(c, sticks, 70, 420, w=780)
+    place(c, styled("16", 360, [(0, (140, 255, 190)), (1, (30, 190, 100))], label="GB"), 840, 380, w=370)
+    place(c, sticks, 1330, 620, w=780)
+    place(c, styled("32", 360, [(0, (255, 130, 150)), (1, (215, 20, 60))], label="GB"), 2110, 560, w=370)
+    tag("$439", "tag_439.png", col=(225, 30, 60), W=600, H=300, rot=6)
+    place(c, os.path.join(OUT, "tag_439.png"), 1400, 180, w=640)
+    return c
+
+
+COVERS = {"33-16gb-ram-enough-2027": cover_16gb, "19-hdmi-vs-displayport": cover_hdmi_dp, "18-integrated-vs-dedicated-graphics": cover_gpu_needed, "17-pcie-lanes-explained": cover_pcie, "15-air-vs-liquid-cooling": cover_cooling, "14-motherboard-chipsets-explained": cover_motherboard,
 "20-ethernet-vs-wifi-gaming": cover_ethernet, "28-is-8gb-vram-enough": cover_vram, "13-boot-process": cover_boot}
 
 if __name__ == "__main__":

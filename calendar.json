@@ -368,14 +368,18 @@
       "note": "Uploaded by a scheduled run that could not push; recorded Dec 27."
     },
     {
-      "slug": "27-new-pc-feels-slower",
+      "slug": "33-16gb-ram-enough-2027",
       "publish": "2026-12-30T05:00:00-07:00",
-      "title": "Your New PC Feels Slower? Check These 6 Settings",
-      "keyword": "new pc slower than old",
-      "status": "planned",
-      "format": "myth vs fact",
-      "brief": "Day after Christmas: new-PC setup mistakes (XMP/EXPO off, monitor cable in the motherboard, 60 Hz refresh, single-channel RAM, first-day Windows updates/indexing, OEM bloat). Different angle from 04 (diagnosing an old slow PC); link the matching Shorts.",
-      "teasers": []
+      "title": "Is 16 GB of RAM Still Enough for Gaming in 2027?",
+      "keyword": "is 16gb ram enough",
+      "status": "scheduled",
+      "format": "debunk",
+      "teasers": [],
+      "brief": "Buying decision: 16 vs 32 GB with current DDR5 kit prices, which games and habits (browser, Discord, streaming) push past 16 GB, 1% lows not averages. Must not repeat Short 'Does 32 GB of RAM Give More FPS Than 16?' angle; this is the buy verdict.",
+      "replaced": "22-ssd-lifespan-tbw (owner growth reset, Dec 22, 2026: buying topics only)",
+      "youtubeUrl": "https://www.youtube.com/watch?v=WYpeVP2l9sY",
+      "thumbnailSet": "2026-12-29 (designed cover)",
+      "note": "Uploaded by a scheduled run into the Dec 30 slot (could not push); recorded Dec 29."
     },
     {
       "slug": "32-used-gpu-worth-it",
@@ -389,15 +393,15 @@
       "replaced": "21-shader-compilation-stutter (owner growth reset, Dec 22, 2026: buying topics only)"
     },
     {
-      "slug": "33-16gb-ram-enough-2027",
+      "slug": "27-new-pc-feels-slower",
       "publish": "2027-01-04T05:00:00-07:00",
-      "title": "Is 16 GB of RAM Still Enough for Gaming in 2027?",
-      "keyword": "is 16gb ram enough",
+      "title": "Your New PC Feels Slower? Check These 6 Settings",
+      "keyword": "new pc slower than old",
       "status": "planned",
-      "format": "debunk",
+      "format": "myth vs fact",
+      "brief": "Day after Christmas: new-PC setup mistakes (XMP/EXPO off, monitor cable in the motherboard, 60 Hz refresh, single-channel RAM, first-day Windows updates/indexing, OEM bloat). Different angle from 04 (diagnosing an old slow PC); link the matching Shorts.",
       "teasers": [],
-      "brief": "Buying decision: 16 vs 32 GB with current DDR5 kit prices, which games and habits (browser, Discord, streaming) push past 16 GB, 1% lows not averages. Must not repeat Short 'Does 32 GB of RAM Give More FPS Than 16?' angle; this is the buy verdict.",
-      "replaced": "22-ssd-lifespan-tbw (owner growth reset, Dec 22, 2026: buying topics only)"
+      "note": "Moved from Dec 30 to Jan 4: the 16 GB RAM video took the Dec 30 slot."
     },
     {
       "slug": "34-upgrade-cpu-or-gpu-first",
