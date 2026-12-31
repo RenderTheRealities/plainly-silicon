@@ -102,7 +102,7 @@ draw();
 /* newest videos and current titles, straight from the channel */
 fetch('/api/videos').then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.videos))return;
   j.videos.forEach(n=>{if(!/^[\w-]{11}$/.test(n.id))return;const o=V.find(v=>v.id===n.id);
-    if(o){if(j.source==='feed')o.title=n.title.replace(/ — /g,', ').replace(/ \(Animated\)$/,'')}
-    else V.push({id:n.id,title:n.title,date:n.date,length:n.length||'',parts:partsOf(n.title)})});
+    if(o){if(n.live)o.title=n.title.replace(/ — /g,', ').replace(/ \(Animated\)$/,'')}
+    else V.push({id:n.id,title:n.title.replace(/ — /g,', ').replace(/ \(Animated\)$/,''),date:n.date,length:n.length||'',parts:partsOf(n.title)})});
   V.sort((a,b)=>b.date.slice(0,10).localeCompare(a.date.slice(0,10)));draw()}).catch(()=>{});
 })();

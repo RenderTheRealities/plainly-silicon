@@ -1,6 +1,6 @@
 // The newest long videos, so the site keeps itself up to date.
 // 1) YouTube's public feed for the channel's long videos (what is really live, with the current titles).
-// 2) If that feed is down: this repo's calendar.json, only entries whose publish time has passed.
+// 2) This repo's calendar.json, only entries whose publish time has passed: lengths, older videos, and a backup if the feed is down.
 // No keys, nothing private. The answer is cached for 10 minutes.
 const FEED = 'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFf627rtR4-W-FS_p-WnFWnQ';
 const CAL = 'https://raw.githubusercontent.com/RenderTheRealities/plainly-silicon/main/calendar.json';
@@ -23,12 +23,15 @@ async function fromCalendar() {
   }));
 }
 module.exports = async (req, res) => {
-  let list = [], source = 'feed';
-  try { list = await fromFeed(); } catch (e) { /* use the calendar */ }
-  if (!list.length) { source = 'calendar'; try { list = await fromCalendar(); } catch (e) { source = 'none'; } }
-  list = list.filter(v => ID.test(v.id || '') && v.title && Date.parse(v.date)).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 15);
+  const [f, c] = await Promise.allSettled([fromFeed(), fromCalendar()]);
+  const ok = l => (l.status === 'fulfilled' ? l.value : []).filter(v => ID.test(v.id || '') && v.title && Date.parse(v.date));
+  const feed = ok(f), cal = ok(c), newest = Math.max(...feed.map(v => Date.parse(v.date)));
+  // The feed knows what is live; the calendar fills in lengths and everything older than the feed's 15 videos.
+  const list = feed.map(v => ({ ...v, live: 1, length: (cal.find(x => x.id === v.id) || {}).length }))
+    .concat(cal.filter(v => !feed.some(x => x.id === v.id) && (!feed.length || Date.parse(v.date) < newest)))
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', list.length ? 'public, s-maxage=600, stale-while-revalidate=86400' : 'public, s-maxage=30');
   res.statusCode = 200;
-  res.end(JSON.stringify({ source, videos: list }));
+  res.end(JSON.stringify({ videos: list }));
 };
