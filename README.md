@@ -2,7 +2,7 @@
 
 Everything behind my YouTube channel, [@plainlysilicon](https://youtube.com/@plainlysilicon): short animated videos that explain PC hardware without the jargon.
 
-One long video goes up every Saturday and two Shorts go up every day, all at 5 a.m. Pacific.
+Three long videos go up every week (Monday, Wednesday and Friday) and one Short goes up every day, all at 5 a.m. Pacific.
 
 ## What's in here
 
@@ -15,6 +15,7 @@ One long video goes up every Saturday and two Shorts go up every day, all at 5 a
 - `publish.py` puts finished files on the `media` branch so they can be posted.
 - `brand/` has the logo, banner and thumbnail art. `brand_art.py` redraws the logo and banner.
 - `reports/` has the weekly numbers.
+- `site/` is the website. It adds new long videos by itself: `site/api/videos.js` reads the channel's public feed, and falls back to `calendar.json`.
 - `AGENT.md` is the step-by-step checklist the daily runs follow.
 
 ## Setup
